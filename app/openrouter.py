@@ -1,4 +1,5 @@
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from email.utils import parsedate_to_datetime
@@ -65,13 +66,22 @@ def retry_at(value: str | None, now: float) -> float:
 
 
 class Router:
-    def __init__(self, store: Store, api_key: str = "", model: str = DEFAULT_MODEL, transport=None):
+    def __init__(
+        self,
+        store: Store,
+        api_key: str = "",
+        model: str = DEFAULT_MODEL,
+        transport=None,
+        *,
+        on_attempt: Callable[[int], None] | None = None,
+    ):
         if model != "openrouter/free" and not model.endswith(":free"):
             raise ValueError("OPENROUTER_MODEL debe ser una variante :free u openrouter/free.")
         self.store = store
         self.api_key = api_key.strip()
         self.model = model
         self.transport = transport
+        self.on_attempt = on_attempt
         self.catalog_valid_until = 0.0
         self.json_mode = False
 
@@ -154,6 +164,8 @@ class Router:
 
     def _call(self, instructions, payload, answer_type, purpose, validate):
         call_id = self.reserve(purpose)
+        if self.on_attempt is not None:
+            self.on_attempt(call_id)
         start = time.monotonic()
         returned = None
         status = "transport_error"

@@ -244,6 +244,7 @@ def main():
     ]
     settings = Settings.load()
     router = None
+    attempt_ids = []
     run_key = [VERSION, settings.model, args.split, settings.tolerance, not args.no_suggestions]
     progress = {"key": run_key, "inputs": {}, "results": {}, "calls": [], "started": now()}
     if args.mode == "live":
@@ -251,7 +252,12 @@ def main():
             parser.error("Configurá OPENROUTER_API_KEY en .env.")
         if settings.model == "openrouter/free":
             parser.error("La corrida reservada requiere fijar una variante :free.")
-        router = Router(Store(settings.data_dir, settings.tolerance), settings.api_key, settings.model)
+        router = Router(
+            Store(settings.data_dir, settings.tolerance),
+            settings.api_key,
+            settings.model,
+            on_attempt=attempt_ids.append,
+        )
         if args.progress.exists():
             progress = read(args.progress)
             if progress["key"] != run_key:
@@ -261,7 +267,6 @@ def main():
     for entry in pending[: args.limit]:
         print(f"Evaluando {entry['id']} · {entry['scenario']}", flush=True)
         state = progress["inputs"].setdefault(entry["id"], {})
-        before = time.time()
         try:
             progress["results"][entry["id"]] = run_entry(
                 entry,
@@ -277,15 +282,14 @@ def main():
         finally:
             if router:
                 with router.store.tx() as db:
-                    progress["calls"].extend(
-                        dict(row)
-                        for row in db.execute(
-                            "SELECT id,purpose,requested,returned,latency_ms,status FROM calls WHERE at>=?",
-                            (before,),
-                        )
-                        if row["id"] not in {call["id"] for call in progress["calls"]}
-                    )
+                    for attempt_id in attempt_ids:
+                        row = db.execute(
+                            "SELECT id,purpose,requested,returned,latency_ms,status FROM calls WHERE id=?",
+                            (attempt_id,),
+                        ).fetchone()
+                        progress["calls"].append(dict(row))
                 save(args.progress, progress)
+                attempt_ids.clear()
         if halted:
             break
     rows = [progress["results"][entry["id"]] for entry in entries if entry["id"] in progress["results"]]
