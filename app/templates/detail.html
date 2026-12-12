@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge, evidence, version %}
+{% block title %}Caso #{{ case.id }} · Conciliación{% endblock %}
+{% block content %}
+{% set ih = extracts.invoice.header if 'invoice' in extracts else {} %}
+{% set oh = extracts.order.header if 'order' in extracts else {} %}
+<a class="back" href="/">‹ Volver a la bandeja</a>
+<header class="page-heading case-heading">
+  <div>
+    <div class="case-meta"><span>Caso #{{ case.id }}</span><span>·</span><time datetime="{{ case.created }}">{{ local_time(case.created) }}</time>
+      {% if case.mode == 'demo' %}<span class="badge badge-demo">Modo demo · sin conexión</span>{% endif %}
+    </div>
+    <h1>{{ 'Factura ' ~ raw_value(ih, 'number') if raw_value(ih, 'number') else 'Caso #' ~ case.id }}</h1>
+    <p>{{ raw_value(ih, 'supplier') or raw_value(oh, 'supplier') or 'Proveedor pendiente' }}{% if raw_value(oh, 'number') %} · {{ raw_value(oh, 'number') }}{% endif %}</p>
+  </div>
+  <div class="actions">{{ badge(report.result, result_labels) }}{{ badge(case.review, review_labels) }}</div>
+</header>
+
+{% if message %}<div class="notice {{ 'error' if response_status == 422 else '' }}" role="status">{{ message }}</div>{% endif %}
+{% if case.error %}
+  <div class="notice error" role="alert"><strong>{{ status_labels[case.status] if case.status == 'error' else 'Consulta con incidencias' }}</strong>
+    <p>{{ case.error }}</p>
+    {% if not busy %}<div class="actions">
+      <form action="/casos/{{ case.id }}/acciones" method="post">{{ version(case) }}<button class="button secondary compact" name="action" value="{{ 'suggest' if case.job == 'suggest' else 'retry' }}">Reintentar</button></form>
+      {% for kind in docs if kind not in extracts %}<a class="button secondary compact" href="/casos/{{ case.id }}/editar/{{ kind }}">Completar {{ kind_labels[kind]|lower }} manualmente</a>{% endfor %}
+    </div>{% endif %}
+  </div>
+{% endif %}
+{% if busy %}
+  <div class="notice progress" role="status" data-processing="/casos/{{ case.id }}/estado"><span class="spinner" aria-hidden="true"></span>
+    <div><strong data-status>{{ status_labels[case.status] }}</strong><p data-stage>{{ case.stage or 'Esperando al trabajador local' }}</p></div>
+    <noscript><a class="button secondary compact" href="/casos/{{ case.id }}">Actualizar estado</a></noscript>
+  </div>
+{% endif %}
+{% if case.status == 'ready' and case.mode == 'manual' and extracts|length < 2 %}
+  <div class="notice">Completá los campos de los dos documentos para ejecutar todas las reglas.</div>
+{% endif %}
+
+<section class="metrics detail-metrics" aria-label="Importes del caso">
+  <div class="metric"><span>Total de la orden</span><strong>{{ money(get(oh, 'total'), get(oh, 'currency')) }}</strong></div>
+  <div class="metric"><span>Total de la factura</span><strong>{{ money(get(ih, 'total'), get(ih, 'currency')) }}</strong></div>
+  <div class="metric {{ 'metric-warn' if report.subtotal_delta }}"><span>Diferencia antes de impuestos</span><strong>{{ ars(report.subtotal_delta) }}</strong></div>
+</section>
+
+<div class="mobile-tabs" aria-label="Vista del caso" data-mobile-tabs hidden>
+  <button class="button" type="button" data-pane="documento" aria-controls="documento" aria-pressed="false">Documento</button>
+  <button class="button" type="button" data-pane="revision" aria-controls="revision" aria-pressed="true">Revisión</button>
+</div>
+<div class="detail-layout" data-detail data-initial-kind="{{ view_kind }}">
+  <section class="panel viewer" id="documento" aria-labelledby="document-title">
+    <div class="section-head"><h2 id="document-title">Documento</h2>
+      {% if view_kind in docs %}<a class="button secondary compact" data-download href="/casos/{{ case.id }}/documentos/{{ view_kind }}/original">↓ PDF original</a>{% endif %}
+    </div>
+    <div class="viewer-tools">
+      <nav class="segments" aria-label="Elegir documento">
+        {% for kind in ('order', 'invoice') if kind in docs %}
+        <a data-document="{{ kind }}" class="{{ 'selected' if view_kind == kind }}" {% if view_kind == kind %}aria-current="true"{% endif %} href="/casos/{{ case.id }}?doc={{ kind }}&amp;page=1#documento">{{ 'Orden' if kind == 'order' else 'Factura' }}</a>
+        {% endfor %}
+      </nav>
+      <nav class="page-nav" aria-label="Página del PDF">
+        <a data-step="-1" class="page-step" aria-label="Página anterior" {% if page > 1 %}href="/casos/{{ case.id }}?doc={{ view_kind }}&amp;page={{ page - 1 }}#documento"{% else %}aria-disabled="true"{% endif %}>‹</a>
+        <span data-page-count aria-live="polite">{{ page }} / {{ page_count }}</span>
+        <a data-step="1" class="page-step" aria-label="Página siguiente" {% if page < page_count %}href="/casos/{{ case.id }}?doc={{ view_kind }}&amp;page={{ page + 1 }}#documento"{% else %}aria-disabled="true"{% endif %}>›</a>
+      </nav>
+    </div>
+    {% for kind, doc in docs.items() %}
+    <span data-doc-meta="{{ kind }}" data-name="{{ doc.name }}" data-size="{{ byte_size(doc.size) }}" data-rev="{{ doc.hash }}" data-error="{{ doc.error or '' }}" data-pages="{{ doc.page_count or 1 }}" hidden></span>
+    {% endfor %}
+    {% if view_kind in docs %}
+    {% set doc = docs[view_kind] %}
+    <div class="pdf-canvas" data-pdf-canvas>
+      {% if not doc.error or 'texto seleccionable' in doc.error %}
+      <img data-preview src="/casos/{{ case.id }}/documentos/{{ view_kind }}/paginas/{{ page }}.png?rev={{ doc.hash }}"
+           alt="{{ kind_labels[view_kind] }}, página {{ page }}" {% if busy %}loading="lazy"{% endif %}>
+      {% else %}<img data-preview alt="" hidden>{% endif %}
+      <p class="preview-message" data-preview-message {% if not doc.error or 'texto seleccionable' in doc.error %}hidden{% endif %}>{{ doc.error or 'No se pudo mostrar esta página.' }}</p>
+    </div>
+    <div class="pdf-filename" data-filename>{{ doc.name }} · {{ byte_size(doc.size) }}</div>
+    {% for kind, paragraphs in page_texts.items() %}{% for text in paragraphs %}
+      <template data-text="{{ kind }}-{{ loop.index }}">{{ text }}</template>
+    {% endfor %}{% endfor %}
+    <details class="page-text" data-page-text {% if not page_text %}hidden{% endif %}>
+      <summary>Texto de la página</summary><pre>{{ page_text or '' }}</pre>
+    </details>
+    {% endif %}
+  </section>
+
+  <section class="review-column" id="revision" aria-labelledby="review-title">
+    <div class="panel decision-panel">
+      <div class="section-head"><h2 id="review-title">Revisión del caso</h2>{{ badge(case.review, review_labels) }}</div>
+      {% if not busy and case.review == 'pending' %}
+      <form class="decision-form" action="/casos/{{ case.id }}/acciones" method="post">
+        {{ version(case) }}
+        <label for="decision-reason">Motivo {{ '(opcional para confirmar)' if report.result == 'compatible' else '(obligatorio)' }}</label>
+        <input id="decision-reason" name="reason" maxlength="1200" placeholder="Registrá el criterio de la decisión" {% if report.result != 'compatible' %}required{% endif %}>
+        <div class="actions"><button class="button danger" name="action" value="rejected">Rechazar</button>
+          <button class="button primary" name="action" value="confirmed">Confirmar</button></div>
+      </form>
+      {% elif case.review != 'pending' %}
+      <p class="decision-info">{{ case.decision or 'Decisión registrada en el historial.' }}</p>
+      {% endif %}
+    </div>
+
+    <div class="panel findings">
+      <div class="section-head"><h2>Hallazgos</h2><span class="counter">{{ report.findings|default([])|length }}</span></div>
+      {% for item in report.findings|default([]) %}
+      <article class="finding finding-{{ item.severity }}">
+        <div class="finding-top"><span class="finding-indicator" aria-hidden="true"></span>
+          <div><p class="tiny muted">{{ kind_labels.get(item.kind, 'Conciliación') }}{% if item.line is not none %} · Renglón {{ item.line + 1 }}{% endif %}</p>
+            <h3>{{ item.label }}</h3>
+          </div>
+        </div>
+        {% if item.expected is not none or item.actual is not none %}
+        <dl class="finding-values"><div><dt>Esperado</dt><dd>{{ item.expected or '—' }}</dd></div>
+          <div><dt>Recibido</dt><dd>{{ item.actual or '—' }}</dd></div><div><dt>Diferencia</dt><dd>{{ item.delta or '—' }}</dd></div></dl>
+        {% endif %}
+        {% if item.prior %}<a href="/casos/{{ item.prior }}">Abrir caso previo #{{ item.prior }}</a>{% endif %}
+        {% if item.key and item.kind in extracts %}
+          {% set fields = extracts[item.kind].header if item.line is none else extracts[item.kind].lines[item.line] %}
+          {{ evidence(case.id, item.kind, fields.get(item.key)) }}
+        {% endif %}
+        {% if item.id in exceptions %}
+          <p class="muted tiny">Excepción aceptada · {{ exceptions[item.id] }}</p>
+        {% elif not busy and case.review == 'pending' %}
+        <details class="inline-details">
+          <summary>Aceptar excepción</summary>
+          <form action="/casos/{{ case.id }}/acciones" method="post" class="inline-form">
+            {{ version(case) }}<input type="hidden" name="finding" value="{{ item.id }}">
+            <label class="sr-only" for="ex-{{ loop.index }}">Motivo de la excepción {{ loop.index }}</label>
+            <input id="ex-{{ loop.index }}" name="reason" required maxlength="1200" placeholder="Motivo de la excepción">
+            <button class="button secondary compact" name="action" value="exception">Guardar</button>
+          </form>
+        </details>
+        {% endif %}
+      </article>
+      {% else %}
+        <p class="panel-note">{{ 'El resultado aparecerá al procesar los documentos.' if busy or not report.result else 'Las reglas no encontraron diferencias.' }}</p>
+      {% endfor %}
+    </div>
+
+    {% if 'order' in extracts and 'invoice' in extracts %}
+    <div class="panel lines">
+      <div class="section-head"><h2>Renglones</h2>
+        {% if report.candidates and case.mode == 'live' and router_enabled and not busy %}
+        <form action="/casos/{{ case.id }}/acciones" method="post">{{ version(case) }}<button class="button secondary compact" name="action" value="suggest">Consultar sugerencias</button></form>
+        {% endif %}
+      </div>
+      {% for row in extracts.invoice.lines %}
+        {% set i = loop.index0 %}
+        {% set key = i|string %}
+        {% set comparison = (report.comparisons|default([])|selectattr('invoice', 'equalto', i)|first) %}
+        <article class="line-card">
+          <h3>{{ loop.index }}. {{ raw_value(row, 'description') or 'Renglón sin descripción' }}</h3>
+          {% if comparison %}
+            {% set linked = extracts.order.lines[comparison.order] %}
+            <div class="paired-head"><span class="muted">Orden {{ comparison.order + 1 }} · {{ raw_value(linked, 'description') or 'Sin descripción' }}</span>
+              <span class="badge badge-compatible">{{ 'Vínculo confirmado' if comparison.manual else 'Vínculo por reglas' }}</span></div>
+            <div class="table-scroll"><table class="comparison-table">
+              <thead><tr><th scope="col">Campo</th><th scope="col">Orden</th><th scope="col">Factura</th><th scope="col">Diferencia</th></tr></thead>
+              <tbody>
+                {% for value in comparison['values'] %}
+                  <tr><th scope="row">{{ value.label }}</th>
+                    <td>{{ value.expected or '—' }}{{ evidence(case.id, 'order', linked.get(value.key), true) }}</td>
+                    <td>{{ value.actual or '—' }}{{ evidence(case.id, 'invoice', row.get(value.key), true) }}</td>
+                    <td>{{ value.delta or '—' }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table></div>
+          {% else %}
+            <div class="paired-head"><span class="badge badge-differences">{{ 'Pendiente por decisión' if i in deferred else 'Sin vincular' }}</span>{{ evidence(case.id, 'invoice', row.get('description')) }}</div>
+            {% if key in suggestions %}
+              {% set suggestion = suggestions[key] %}<p class="suggestion">Sugerencia {{ 'guardada' if case.mode == 'demo' else 'de OpenRouter' }} · Orden {{ suggestion + 1 }} · {{ raw_value(extracts.order.lines[suggestion], 'description') }}</p>
+            {% endif %}
+          {% endif %}
+          {% if not busy %}
+          <details class="inline-details" {% if not comparison %}open{% endif %}><summary>{{ 'Cambiar vínculo' if comparison else 'Revisar candidatos' }}</summary>
+            <form action="/casos/{{ case.id }}/acciones" method="post" class="inline-form">
+              {{ version(case) }}<input type="hidden" name="invoice_line" value="{{ i }}">
+              <label class="sr-only" for="order-line-{{ i }}">Orden para el renglón {{ i + 1 }}</label>
+              <select id="order-line-{{ i }}" name="order_line">
+                <option value="">Dejar pendiente</option>
+                {% for line in extracts.order.lines %}
+                  {% set j = loop.index0 %}
+                  {% if j not in report.links.values() or (comparison and comparison.order == j) %}
+                  <option value="{{ j }}" {% if suggestions.get(key) == j or (comparison and comparison.order == j) %}selected{% endif %}>{{ j + 1 }}. {{ raw_value(line, 'description') or 'Renglón sin descripción' }}{% if suggestions.get(key) == j %} · Sugerido{% elif j in report.candidates.get(key, []) %} · Candidato{% endif %}</option>
+                  {% endif %}
+                {% endfor %}
+              </select>
+              <button class="button secondary compact" name="action" value="link">Guardar vínculo</button>
+            </form>
+          </details>
+          {% endif %}
+        </article>
+      {% else %}<p class="panel-note">No hay renglones de factura.</p>{% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="panel">
+      <div class="section-head"><h2>Datos y documentos</h2>{{ badge(case.status, status_labels) }}</div>
+      {% for kind, doc in docs.items() %}
+      {% set extracted = extracts.get(kind) %}
+      <div class="document-row">
+        <div class="section-head flush"><h3>{{ kind_labels[kind] }}</h3>
+          {% if not busy %}<a class="button secondary compact" href="/casos/{{ case.id }}/editar/{{ kind }}">{{ 'Corregir campos' if extracted else 'Completar campos' }}</a>{% endif %}
+        </div>
+        <p class="muted tiny">{{ doc.name }} · {{ byte_size(doc.size) }}</p>
+        {% if doc.error %}<p class="field-error">{{ doc.error }}</p>{% endif %}
+        {% if extracted %}
+        <details class="inline-details"><summary>Ver cabecera y evidencia</summary>
+          <dl class="header-data">
+            {% for key, label in header_fields.items() %}{% set item = extracted.header.get(key) %}
+            <div><dt>{{ label }}</dt><dd>{{ item.raw if item else '—' }} {{ evidence(case.id, kind, item) }}{% if item and item.issue %}<small class="warning-text">{{ item.issue }}</small>{% endif %}</dd></div>
+            {% endfor %}
+          </dl>
+        </details>
+        {% endif %}
+        {% if not busy %}
+        <details class="inline-details"><summary>Reemplazar PDF</summary>
+          <form action="/casos/{{ case.id }}/reemplazar/{{ kind }}" method="post" enctype="multipart/form-data" class="replace-form">
+            {{ version(case) }}
+            <label>Nuevo PDF<input type="file" name="file" accept=".pdf,application/pdf" required></label>
+            {% if router_enabled and case.mode != 'manual' %}
+              <label class="checkbox"><input type="checkbox" name="synthetic" value="yes"> Es sintético. Autorizo el envío de texto a OpenRouter.</label>
+            {% endif %}
+            <button class="button secondary compact">Reemplazar</button>
+          </form>
+        </details>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <details class="panel history">
+      <summary class="section-head"><h2>Historial</h2><span class="counter">{{ events|length }}</span></summary>
+      <ol>
+      {% for event in events %}
+        <li><span class="tiny muted">{{ local_time(event.created) }} · {{ event.actor }}</span><h3>{{ event.action }}</h3>
+          {% if event.detail.get('Motivo') %}<p>{{ event.detail.Motivo }}</p>{% endif %}
+          {% if event.detail %}
+          <details class="inline-details"><summary>Ver registro</summary><dl class="history-record">
+            {% for key, value in event.detail.items() %}
+              <div><dt>{{ key }}</dt><dd>{% if value is mapping or (value is iterable and value is not string) %}<pre>{{ value|tojson(indent=2) }}</pre>{% else %}{{ value if value is not none else '—' }}{% endif %}</dd></div>
+            {% endfor %}
+          </dl></details>
+          {% endif %}
+        </li>
+      {% endfor %}
+      </ol>
+    </details>
+  </section>
+</div>
+{% endblock %}

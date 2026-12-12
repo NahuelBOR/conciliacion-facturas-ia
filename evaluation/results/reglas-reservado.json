@@ -1,0 +1,1309 @@
+{
+  "format": 1,
+  "title": "Reglas con datos de referencia",
+  "date": "2026-12-12T18:53:54.138835+00:00",
+  "version": "reglas 1.0 · mensaje 1.0 · esquema 1",
+  "model": null,
+  "mode": "rules",
+  "split": "holdout",
+  "complete": true,
+  "halted": null,
+  "tolerance_cents": 1,
+  "summary": {
+    "cases_completed": 24,
+    "cases_total": 24,
+    "cases_passed": 24,
+    "fields_correct": 849,
+    "fields_total": 849,
+    "fields_supported": 849,
+    "critical_cases": 16,
+    "false_compatible": 0,
+    "valid_cases": 8,
+    "valid_referred": 2,
+    "read_errors": 2,
+    "api_calls": 0,
+    "api_failures": 0,
+    "api_throttled": 0,
+    "api_latency_ms_median": null,
+    "api_latency_ms_total": 0,
+    "requested_suggestions": 0,
+    "correct_rule_links": 0,
+    "correct_assisted_links": 0,
+    "suggestions_proposed": 0,
+    "suggestions_correct": 0,
+    "suggestions_expected": 0,
+    "estimated_inference_usd": null
+  },
+  "cases": [
+    {
+      "id": "holdout-01",
+      "scenario": "exact",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-02",
+      "scenario": "exact",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-03",
+      "scenario": "exact",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-04",
+      "scenario": "exact",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-05",
+      "scenario": "abbrev",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "unlinked:invoice:0:description",
+          "code": "unlinked",
+          "label": "Renglón de factura sin vínculo",
+          "severity": "review",
+          "kind": "invoice",
+          "line": 0,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        },
+        {
+          "id": "unbilled:order:0:description",
+          "code": "unbilled",
+          "label": "Renglón de orden sin vínculo",
+          "severity": "review",
+          "kind": "order",
+          "line": 0,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {
+        "0": 0
+      },
+      "suggestions": null
+    },
+    {
+      "id": "holdout-06",
+      "scenario": "reordered",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 1,
+        "1": 0
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-07",
+      "scenario": "abbrev",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "unlinked:invoice:0:description",
+          "code": "unlinked",
+          "label": "Renglón de factura sin vínculo",
+          "severity": "review",
+          "kind": "invoice",
+          "line": 0,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        },
+        {
+          "id": "unbilled:order:0:description",
+          "code": "unbilled",
+          "label": "Renglón de orden sin vínculo",
+          "severity": "review",
+          "kind": "order",
+          "line": 0,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {
+        "0": 0
+      },
+      "suggestions": null
+    },
+    {
+      "id": "holdout-08",
+      "scenario": "reordered",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 1,
+        "1": 0
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-09",
+      "scenario": "quantity",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "header_amount:invoice:subtotal",
+          "code": "header_amount",
+          "label": "Subtotal diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 59.602,60",
+          "actual": "ARS 69.602,60",
+          "delta": "ARS 10.000,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:tax",
+          "code": "header_amount",
+          "label": "Impuestos diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "tax",
+          "expected": "ARS 12.516,55",
+          "actual": "ARS 14.616,55",
+          "delta": "ARS 2.100,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:total",
+          "code": "header_amount",
+          "label": "Total diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.119,15",
+          "actual": "ARS 84.219,15",
+          "delta": "ARS 12.100,00",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:quantity",
+          "code": "line_mismatch",
+          "label": "Cantidad cobrada de más",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "quantity",
+          "expected": "10",
+          "actual": "12",
+          "delta": "2",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:amount",
+          "code": "line_mismatch",
+          "label": "Importe del renglón diferente",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "amount",
+          "expected": "ARS 50.000,00",
+          "actual": "ARS 60.000,00",
+          "delta": "ARS 10.000,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-10",
+      "scenario": "price",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "header_amount:invoice:subtotal",
+          "code": "header_amount",
+          "label": "Subtotal diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 59.602,60",
+          "actual": "ARS 60.856,30",
+          "delta": "ARS 1.253,70",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:tax",
+          "code": "header_amount",
+          "label": "Impuestos diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "tax",
+          "expected": "ARS 12.516,55",
+          "actual": "ARS 12.779,82",
+          "delta": "ARS 263,27",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:total",
+          "code": "header_amount",
+          "label": "Total diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.119,15",
+          "actual": "ARS 73.636,12",
+          "delta": "ARS 1.516,97",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:unit_price",
+          "code": "line_mismatch",
+          "label": "Precio unitario diferente",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "unit_price",
+          "expected": "5.000,00",
+          "actual": "5.125,37",
+          "delta": "125,37",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:amount",
+          "code": "line_mismatch",
+          "label": "Importe del renglón diferente",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "amount",
+          "expected": "ARS 50.000,00",
+          "actual": "ARS 51.253,70",
+          "delta": "ARS 1.253,70",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-11",
+      "scenario": "unit",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "line_mismatch:invoice:0:unit",
+          "code": "line_mismatch",
+          "label": "Unidad incompatible",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "unit",
+          "expected": "UN",
+          "actual": "CAJA",
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-12",
+      "scenario": "quantity",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "header_amount:invoice:subtotal",
+          "code": "header_amount",
+          "label": "Subtotal diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 59.602,60",
+          "actual": "ARS 69.602,60",
+          "delta": "ARS 10.000,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:tax",
+          "code": "header_amount",
+          "label": "Impuestos diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "tax",
+          "expected": "ARS 12.516,55",
+          "actual": "ARS 14.616,55",
+          "delta": "ARS 2.100,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:total",
+          "code": "header_amount",
+          "label": "Total diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.119,15",
+          "actual": "ARS 84.219,15",
+          "delta": "ARS 12.100,00",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:quantity",
+          "code": "line_mismatch",
+          "label": "Cantidad cobrada de más",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "quantity",
+          "expected": "10",
+          "actual": "12",
+          "delta": "2",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:amount",
+          "code": "line_mismatch",
+          "label": "Importe del renglón diferente",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "amount",
+          "expected": "ARS 50.000,00",
+          "actual": "ARS 60.000,00",
+          "delta": "ARS 10.000,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-13",
+      "scenario": "bad_total",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "document_total:invoice:total",
+          "code": "document_total",
+          "label": "El total no coincide con subtotal más impuestos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.119,15",
+          "actual": "ARS 72.419,15",
+          "delta": "ARS 300,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:total",
+          "code": "header_amount",
+          "label": "Total diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.119,15",
+          "actual": "ARS 72.419,15",
+          "delta": "ARS 300,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-14",
+      "scenario": "bad_subtotal",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "line_sum:invoice:subtotal",
+          "code": "line_sum",
+          "label": "El subtotal no coincide con la suma de renglones",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 59.602,60",
+          "actual": "ARS 60.602,60",
+          "delta": "ARS 1.000,00",
+          "prior": null
+        },
+        {
+          "id": "document_total:invoice:total",
+          "code": "document_total",
+          "label": "El total no coincide con subtotal más impuestos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 73.119,15",
+          "actual": "ARS 72.119,15",
+          "delta": "ARS -1.000,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:subtotal",
+          "code": "header_amount",
+          "label": "Subtotal diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 59.602,60",
+          "actual": "ARS 60.602,60",
+          "delta": "ARS 1.000,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-15",
+      "scenario": "bad_tax",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "document_total:invoice:total",
+          "code": "document_total",
+          "label": "El total no coincide con subtotal más impuestos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.619,15",
+          "actual": "ARS 72.119,15",
+          "delta": "ARS -500,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:tax",
+          "code": "header_amount",
+          "label": "Impuestos diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "tax",
+          "expected": "ARS 12.516,55",
+          "actual": "ARS 13.016,55",
+          "delta": "ARS 500,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-16",
+      "scenario": "bad_line",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "line_amount:invoice:0:amount",
+          "code": "line_amount",
+          "label": "El importe no coincide con cantidad × precio",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "amount",
+          "expected": "ARS 50.000,00",
+          "actual": "ARS 50.800,00",
+          "delta": "ARS 800,00",
+          "prior": null
+        },
+        {
+          "id": "line_sum:invoice:subtotal",
+          "code": "line_sum",
+          "label": "El subtotal no coincide con la suma de renglones",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 60.402,60",
+          "actual": "ARS 59.602,60",
+          "delta": "ARS -800,00",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:amount",
+          "code": "line_mismatch",
+          "label": "Importe del renglón diferente",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "amount",
+          "expected": "ARS 50.000,00",
+          "actual": "ARS 50.800,00",
+          "delta": "ARS 800,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-17",
+      "scenario": "duplicate_hash",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "duplicate_hash:invoice:1",
+          "code": "duplicate_hash",
+          "label": "Posible duplicado · PDF idéntico",
+          "severity": "review",
+          "kind": "invoice",
+          "line": null,
+          "key": null,
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": 1
+        },
+        {
+          "id": "duplicate_identity:invoice:1",
+          "code": "duplicate_identity",
+          "label": "Posible duplicado · Mismo proveedor y número de factura",
+          "severity": "review",
+          "kind": "invoice",
+          "line": null,
+          "key": null,
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": 1
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-18",
+      "scenario": "duplicate_id",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "duplicate_identity:invoice:1",
+          "code": "duplicate_identity",
+          "label": "Posible duplicado · Mismo proveedor y número de factura",
+          "severity": "review",
+          "kind": "invoice",
+          "line": null,
+          "key": null,
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": 1
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-19",
+      "scenario": "missing_ref",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "insufficient",
+      "result": "insufficient",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "missing:invoice:order_ref",
+          "code": "missing",
+          "label": "Referencia de orden · Falta el dato",
+          "severity": "missing",
+          "kind": "invoice",
+          "line": null,
+          "key": "order_ref",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 36,
+      "fields_total": 36,
+      "fields_supported": 36,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-20",
+      "scenario": "ambiguous",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "unlinked:invoice:0:description",
+          "code": "unlinked",
+          "label": "Renglón de factura sin vínculo",
+          "severity": "review",
+          "kind": "invoice",
+          "line": 0,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        },
+        {
+          "id": "unlinked:invoice:1:description",
+          "code": "unlinked",
+          "label": "Renglón de factura sin vínculo",
+          "severity": "review",
+          "kind": "invoice",
+          "line": 1,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        },
+        {
+          "id": "unbilled:order:0:description",
+          "code": "unbilled",
+          "label": "Renglón de orden sin vínculo",
+          "severity": "review",
+          "kind": "order",
+          "line": 0,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        },
+        {
+          "id": "unbilled:order:1:description",
+          "code": "unbilled",
+          "label": "Renglón de orden sin vínculo",
+          "severity": "review",
+          "kind": "order",
+          "line": 1,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {},
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-21",
+      "scenario": "supplier",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "header_mismatch:invoice:supplier_id",
+          "code": "header_mismatch",
+          "label": "El identificador de proveedor difiere",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "supplier_id",
+          "expected": "PX212",
+          "actual": "PX999",
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-22",
+      "scenario": "currency",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "header_mismatch:invoice:currency",
+          "code": "header_mismatch",
+          "label": "Las monedas difieren",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "currency",
+          "expected": "ARS",
+          "actual": "USD",
+          "delta": null,
+          "prior": null
+        },
+        {
+          "id": "currency:invoice:currency",
+          "code": "currency",
+          "label": "Moneda fuera del alcance (ARS)",
+          "severity": "review",
+          "kind": "invoice",
+          "line": null,
+          "key": "currency",
+          "expected": "ARS",
+          "actual": "USD",
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-23",
+      "scenario": "blank",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "insufficient",
+      "result": "insufficient",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {
+        "invoice": "El PDF no tiene suficiente texto seleccionable."
+      },
+      "findings": [
+        {
+          "id": "document_missing:invoice",
+          "code": "document_missing",
+          "label": "Falta la extracción del documento",
+          "severity": "missing",
+          "kind": "invoice",
+          "line": null,
+          "key": null,
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {},
+      "fields_correct": 18,
+      "fields_total": 18,
+      "fields_supported": 18,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-24",
+      "scenario": "damaged",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "insufficient",
+      "result": "insufficient",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {
+        "invoice": "El PDF está dañado o incompleto."
+      },
+      "findings": [
+        {
+          "id": "document_missing:invoice",
+          "code": "document_missing",
+          "label": "Falta la extracción del documento",
+          "severity": "missing",
+          "kind": "invoice",
+          "line": null,
+          "key": null,
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {},
+      "fields_correct": 18,
+      "fields_total": 18,
+      "fields_supported": 18,
+      "field_errors": [],
+      "metadata": {},
+      "expected_suggestions": {},
+      "suggestions": null
+    }
+  ]
+}

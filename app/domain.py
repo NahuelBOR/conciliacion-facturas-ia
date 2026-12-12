@@ -127,9 +127,9 @@ def parse_decimal(raw: str, manual: bool = False) -> Decimal:
             value = value.replace(sep, "")
         elif count == 1:
             before, after = value.split(sep)
-            if len(after) == 3 and 1 <= len(before.lstrip("+-")) <= 3 and before.lstrip("+-") != "0":
-                if not manual or sep != ".":
-                    raise ValueError("Separador numérico ambiguo")
+            digits = before.lstrip("+-")
+            if len(after) == 3 and 1 <= len(digits) <= 3 and digits != "0" and (not manual or sep != "."):
+                raise ValueError("Separador numérico ambiguo")
             value = value.replace(sep, ".")
     if not re.fullmatch(r"[+-]?\d{1,14}(?:\.\d{1,8})?", value):
         raise ValueError("Formato numérico inválido")

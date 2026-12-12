@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Nuevo caso · Conciliación{% endblock %}
+{% block content %}
+<a class="back" href="/">‹ Volver a la bandeja</a>
+<header class="page-heading"><div><h1>Nuevo caso</h1><p>Seleccioná una orden de compra y su factura en PDF digital.</p></div></header>
+<form action="/casos" method="post" enctype="multipart/form-data" class="panel upload-panel">
+  <div class="section-head"><h2>Documentos del caso</h2></div>
+  <div class="upload-grid">
+    {% for kind in ('order', 'invoice') %}
+    <div class="upload-field">
+      <label class="field-title" for="{{ kind }}">{{ kind_labels[kind] }}</label>
+      <div class="drop-zone {% if errors.get(kind) %}invalid{% endif %}" data-drop>
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <span data-selection aria-live="polite">Arrastrá el PDF acá</span>
+        <input class="upload-input" type="file" id="{{ kind }}" name="{{ kind }}" accept=".pdf,application/pdf" required aria-describedby="{{ kind }}-hint{% if errors.get(kind) %} {{ kind }}-error{% endif %}" {% if errors.get(kind) %}aria-invalid="true"{% endif %}>
+        <small id="{{ kind }}-hint">Hasta 3 páginas y 5 MB</small>
+      </div>
+      {% if errors.get(kind) %}<p class="field-error" id="{{ kind }}-error">{{ errors[kind] }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="form-footer">
+    <div>
+      {% if router_enabled %}
+      <label class="checkbox"><input type="checkbox" name="synthetic" value="yes"> Son documentos sintéticos y autorizo enviar su texto a OpenRouter.</label>
+      <small class="muted">Si dejás la casilla vacía, podés completar los campos manualmente.</small>
+      {% else %}
+      <p class="muted">Podés completar los campos manualmente. Configurá OpenRouter en el servidor para activar la extracción de datos sintéticos.</p>
+      {% endif %}
+    </div>
+    <button class="button primary" type="submit">Procesar documentos</button>
+  </div>
+</form>
+<section class="panel example-panel">
+  <div><h2>Probar sin archivos</h2><p>Los casos de ejemplo tienen documentos y datos precargados.</p></div>
+  <form method="post" action="/ejemplos" class="actions">
+    <label class="sr-only" for="example-id">Ejemplo</label>
+    <select id="example-id" name="example_id">{% for key, label in examples.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select>
+    <button class="button secondary">Cargar ejemplo</button>
+  </form>
+</section>
+{% endblock %}

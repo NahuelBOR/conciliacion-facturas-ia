@@ -9,9 +9,13 @@ dependencies = [
     "jinja2>=3.1.6",
     "pydantic>=2.10",
     "pypdf[crypto]>=6",
+    "pypdfium2>=4.30",
     "python-dotenv>=1",
     "python-multipart>=0.0.22",
+    "tzdata>=2025.1",
     "uvicorn>=0.34",
+    "filelock>=3.17",
+    "pillow>=11",
 ]
 
 [dependency-groups]

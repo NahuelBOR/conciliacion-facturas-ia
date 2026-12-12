@@ -1,0 +1,23 @@
+{% macro badge(value, labels) -%}
+  {% if value and value in labels %}<span class="badge badge-{{ value }}">{{ labels[value] }}</span>{% else %}<span class="muted">—</span>{% endif %}
+{%- endmacro %}
+
+{% macro evidence(case_id, kind, item, short=false) -%}
+  {% if item and item.page and item.quote and (not item.issue or 'Evidencia sin verificar' not in item.issue) %}
+    <a class="evidence" href="/casos/{{ case_id }}?doc={{ kind }}&amp;page={{ item.page }}#documento" data-evidence data-doc="{{ kind }}" data-page="{{ item.page }}">
+      <span class="page-label">{{ 'OC' if kind == 'order' else 'FC' }} · p. {{ item.page }}</span>{% if not short %}<span>{{ item.quote }}</span>{% endif %}
+    </a>
+  {% elif item and item.manual %}
+    <span class="tiny muted">Manual</span>
+  {% endif %}
+{%- endmacro %}
+
+{% macro version(case) -%}
+  <input type="hidden" name="version" value="{{ case.version }}">
+{%- endmacro %}
+
+{% macro select_filter(key, text, choices, selected) -%}
+  <label>{{ text }}<select name="{{ key }}"><option value="">Todos</option>
+    {% for value, title in choices.items() %}<option value="{{ value }}" {% if selected == value %}selected{% endif %}>{{ title }}</option>{% endfor %}
+  </select></label>
+{%- endmacro %}

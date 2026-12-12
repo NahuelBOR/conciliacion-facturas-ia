@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Evaluación · Conciliación{% endblock %}
+{% block content %}
+<header class="page-heading"><div><h1>Evaluación</h1><p>Resultados del corpus sintético y de la revisión humana.</p></div></header>
+{% if message %}<div class="notice error" role="alert">{{ message }}</div>{% endif %}
+<form class="panel padded import-form" action="/evaluacion" enctype="multipart/form-data" method="post">
+  <label>Importar un informe JSON<input required type="file" accept=".json,application/json" name="file"></label>
+  <button class="button secondary">Importar informe</button>
+</form>
+{% for report in reports %}
+{% set stats = report.summary %}
+<section class="panel evaluation-panel">
+  <div class="section-head">
+    <div>
+      <h2>{{ report.title }}</h2>
+      <p class="muted">{{ local_time(report.date) }}{% if report.version %} · {{ report.version }}{% endif %}{% if report.model %} · {{ report.model }}{% endif %}</p>
+    </div>
+    {% if report.complete is defined %}<span class="badge {{ 'badge-compatible' if report.complete else 'badge-differences' }}">{{ 'Completa' if report.complete else 'Parcial' }}</span>{% endif %}
+  </div>
+  {% if report.get('halted') %}<div class="notice">{{ report.halted }}</div>{% endif %}
+  {% if report.format == 'human-study' %}
+    <div class="metrics evaluation-metrics">
+      <div class="metric"><span>Pares medidos</span><strong>{{ stats.pairs }}</strong></div>
+      <div class="metric"><span>Mediana manual</span><strong>{{ stats.manual_median_s }} s</strong></div>
+      <div class="metric"><span>Mediana asistida</span><strong>{{ stats.assisted_median_s }} s</strong></div>
+      <div class="metric"><span>Reducción mediana</span><strong>{{ stats.median_reduction_pct }} %</strong></div>
+    </div>
+    <p class="panel-note">Correcciones: {{ stats.manual_corrections }} manuales y {{ stats.assisted_corrections }} asistidas. Espera por el modelo: {{ stats.model_wait_s }} s.</p>
+  {% else %}
+    <div class="metrics evaluation-metrics">
+      <div class="metric"><span>Casos evaluados</span><strong>{{ stats.cases_completed }} / {{ stats.cases_total }}</strong></div>
+      <div class="metric"><span>Controles esperados</span><strong>{{ stats.cases_passed }} / {{ stats.cases_completed }}</strong></div>
+      <div class="metric"><span>Críticos compatibles</span><strong>{{ stats.false_compatible }} / {{ stats.critical_cases }}</strong></div>
+      <div class="metric"><span>Válidos a revisión</span><strong>{{ stats.valid_referred }} / {{ stats.valid_cases }}</strong></div>
+    </div>
+    <dl class="run-data">
+      <div><dt>Campos críticos correctos</dt><dd>{{ stats.fields_correct }} / {{ stats.fields_total }}{% if stats.fields_total %} · {{ '%.1f'|format(100 * stats.fields_correct / stats.fields_total)|replace('.', ',') }} %{% endif %}</dd></div>
+      <div><dt>Campos correctos con evidencia</dt><dd>{{ stats.fields_supported }} / {{ stats.fields_total }}</dd></div>
+      <div><dt>Errores de lectura</dt><dd>{{ stats.read_errors }}</dd></div>
+      {% if report.mode == 'live' %}
+      <div><dt>Llamadas a OpenRouter</dt><dd>{{ stats.api_calls }} · {{ stats.api_failures }} fallidas · {{ stats.api_throttled }} limitadas por cuota</dd></div>
+      <div><dt>Latencia de llamadas</dt><dd>{{ stats.api_latency_ms_median or '—' }} ms de mediana · {{ stats.api_latency_ms_total }} ms acumulados</dd></div>
+      <div><dt>Vínculos correctos con la misma extracción</dt><dd>{{ stats.correct_rule_links }} por reglas · {{ stats.correct_assisted_links }} con sugerencias ({{ stats.requested_suggestions }} casos)</dd></div>
+      {% endif %}
+    </dl>
+    {% if report.cases %}
+    <details class="run-details"><summary>Detalle por caso</summary>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Caso</th><th scope="col">Resultado esperado</th><th scope="col">Resultado observado</th><th scope="col">Campos</th><th scope="col">Controles</th></tr></thead>
+        <tbody>{% for case in report.cases %}
+          <tr><th scope="row">{{ case.id }}<small>{{ case.scenario }}</small></th><td>{{ result_labels.get(case.expected_result, '—') }}</td>
+            <td>{{ result_labels.get(case.result, '—') }}</td><td>{{ case.fields_correct }} / {{ case.fields_total }}</td>
+            <td>{% if case.passed %}<span class="badge badge-compatible">Coinciden</span>{% else %}<details><summary>Ver diferencias</summary>
+              <ul>{% for name, ok in case.checks.items() if not ok %}<li>{{ {'result':'Resultado', 'findings':'Hallazgos', 'links':'Vínculos', 'pdf':'Lectura PDF', 'delta':'Diferencia'}.get(name, name) }}</li>{% endfor %}</ul>
+              {% for error in case.field_errors %}<p>{{ error.field }} · {{ error.issue or 'Valor diferente' }}</p>{% endfor %}
+            </details>{% endif %}</td></tr>
+        {% endfor %}</tbody>
+      </table></div>
+    </details>
+    {% endif %}
+  {% endif %}
+</section>
+{% else %}
+<div class="panel empty"><h2>Todavía no hay corridas importadas</h2><p>Ejecutá el evaluador con el corpus y cargá el JSON que genera.</p></div>
+{% endfor %}
+{% if not reports|selectattr('format', 'equalto', 'human-study')|list %}
+<p class="study-note">Tiempo humano pendiente de medir con pares de casos equivalentes.</p>
+{% endif %}
+{% endblock %}

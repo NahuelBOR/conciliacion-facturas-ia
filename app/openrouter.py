@@ -1,5 +1,6 @@
 import time
 from datetime import UTC, datetime
+from decimal import Decimal, InvalidOperation
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
 
@@ -11,7 +12,6 @@ from .store import Store, encode
 
 BASE = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "google/gemma-4-31b-it:free"
-MODELS = {DEFAULT_MODEL, "openrouter/free"}
 PROMPT_VERSION = "1.0"
 DAY_LIMIT = 40
 MINUTE_LIMIT = 5
@@ -66,12 +66,40 @@ def retry_at(value: str | None, now: float) -> float:
 
 class Router:
     def __init__(self, store: Store, api_key: str = "", model: str = DEFAULT_MODEL, transport=None):
-        if model not in MODELS:
-            raise ValueError("OPENROUTER_MODEL debe ser Gemma 4 31B gratuito u openrouter/free.")
+        if model != "openrouter/free" and not model.endswith(":free"):
+            raise ValueError("OPENROUTER_MODEL debe ser una variante :free u openrouter/free.")
         self.store = store
         self.api_key = api_key.strip()
         self.model = model
         self.transport = transport
+        self.catalog_valid_until = 0.0
+        self.json_mode = False
+
+    def verify_model(self):
+        if time.monotonic() < self.catalog_valid_until:
+            return
+        try:
+            with httpx.Client(timeout=15, transport=self.transport) as client:
+                response = client.get(f"{BASE}/models")
+            response.raise_for_status()
+            entry = next(row for row in response.json()["data"] if row.get("id") == self.model)
+            prices = entry["pricing"]
+            if not {"prompt", "completion"} <= prices.keys() or any(
+                Decimal(price) != 0 for price in prices.values()
+            ):
+                raise RouterError("El catálogo de OpenRouter ya no indica costo cero para el modelo.")
+            self.json_mode = "response_format" in entry.get("supported_parameters", ())
+            self.catalog_valid_until = time.monotonic() + 3600
+        except StopIteration as exc:
+            raise RouterError(
+                "El modelo gratuito seleccionado ya no aparece en el catálogo de OpenRouter."
+            ) from exc
+        except (httpx.HTTPError, KeyError, TypeError, ValueError, InvalidOperation) as exc:
+            if isinstance(exc, RouterError):
+                raise
+            raise RouterError(
+                "No se pudo verificar el modelo gratuito en el catálogo de OpenRouter."
+            ) from exc
 
     def cache_key(self, digest: str, kind: str) -> str:
         return sha256(encode([digest, kind, self.model, PROMPT_VERSION, SCHEMA_VERSION]).encode()).hexdigest()
@@ -106,6 +134,7 @@ class Router:
     def call(self, instructions, payload, answer_type, purpose, validate):
         if not self.api_key:
             raise RouterError("Falta configurar OPENROUTER_API_KEY. Podés completar los campos manualmente.")
+        self.verify_model()
         transient = correction = False
         while True:
             try:
@@ -136,8 +165,9 @@ class Router:
                     {"role": "user", "content": encode(payload)},
                 ],
                 "temperature": 0,
-                "response_format": {"type": "json_object"},
             }
+            if self.json_mode:
+                body["response_format"] = {"type": "json_object"}
             with httpx.Client(timeout=45, transport=self.transport) as client:
                 response = client.post(
                     f"{BASE}/chat/completions", json=body, headers={"Authorization": f"Bearer {self.api_key}"}

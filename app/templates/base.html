@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Conciliación de facturas{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir al contenido</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="/" class="brand" aria-label="Conciliación, inicio"><span class="brand-mark" aria-hidden="true">≡</span> Conciliación</a>
+      <nav aria-label="Navegación principal" class="nav">
+        <a href="/" {% if active == 'inbox' %}aria-current="page"{% endif %}>Bandeja</a>
+        <a href="/evaluacion" {% if active == 'evaluation' %}aria-current="page"{% endif %}>Evaluación</a>
+      </nav>
+      <span class="workspace-tag"><span aria-hidden="true"></span> Espacio local</span>
+    </div>
+  </header>
+  <main id="principal" class="shell main">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

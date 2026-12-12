@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "macros.html" import version %}
+{% block title %}Editar {{ kind_labels[kind]|lower }} · Conciliación{% endblock %}
+{% block content %}
+<a class="back" href="/casos/{{ case.id }}?doc={{ kind }}">‹ Volver al caso #{{ case.id }}</a>
+<header class="page-heading">
+  <div><h1>{{ 'Corregir' if extracted else 'Completar' }} {{ kind_labels[kind]|lower }}</h1><p>Transcribí los datos del PDF. Dejá vacíos los campos que no figuran.</p></div>
+  <a class="button secondary" href="/casos/{{ case.id }}/documentos/{{ kind }}/original">Descargar PDF</a>
+</header>
+{% if message %}<div class="notice error" role="alert">{{ message }}</div>{% endif %}
+<form method="post" class="edit-form">
+  {{ version(case) }}
+  <section class="panel padded">
+    <h2>Cabecera</h2>
+    {% if kind == 'order' %}<p class="muted">La referencia de orden se compara con el número de esta orden.</p>{% endif %}
+    <div class="edit-grid">
+      {% for key, label in header_fields.items() %}
+      <label>{{ label }}<input name="h_{{ key }}" maxlength="500" value="{{ head[key] }}" {% if key == 'date' %}placeholder="DD/MM/AAAA"{% endif %}></label>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="panel padded">
+    <div class="section-head flush"><h2>Renglones</h2><button type="button" class="button secondary" data-add-row hidden>Agregar renglón</button></div>
+    <p class="muted">Ingresá las cantidades y precios sin separador de miles. Ejemplo: 5000.125.</p>
+    <div class="edit-rows" data-rows>
+      {% for row in rows %}
+      {% set index = loop.index0 %}
+      <fieldset class="edit-row">
+        <legend>Renglón {{ loop.index }}</legend>
+        <div class="edit-grid">
+          {% for key, label in line_fields.items() %}<label>{{ label }}<input name="r_{{ index }}_{{ key }}" maxlength="500" value="{{ row[key] }}"></label>{% endfor %}
+        </div>
+        <label class="checkbox row-delete"><input type="checkbox" name="r_{{ index }}_delete" value="yes" {% if index in deleted %}checked{% endif %}> Quitar renglón</label>
+      </fieldset>
+      {% endfor %}
+    </div>
+    <template id="line-template">
+      <fieldset class="edit-row">
+        <legend></legend>
+        <div class="edit-grid">
+          {% for key, label in line_fields.items() %}<label>{{ label }}<input name="r_INDEX_{{ key }}" maxlength="500"></label>{% endfor %}
+        </div>
+        <label class="checkbox row-delete"><input type="checkbox" name="r_INDEX_delete" value="yes"> Quitar renglón</label>
+      </fieldset>
+    </template>
+  </section>
+  <section class="panel padded form-footer">
+    <label>Motivo de la edición<input name="reason" required maxlength="1200" value="{{ reason }}"></label>
+    <button class="button primary">Guardar y conciliar</button>
+  </section>
+</form>
+{% endblock %}

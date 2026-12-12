@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge, select_filter %}
+{% block content %}
+<header class="page-heading">
+  <div><h1>Conciliación de facturas</h1><p>Compará órdenes de compra y facturas para documentar cada decisión.</p></div>
+  <div class="actions">
+    <form action="/ejemplos" method="post"><button class="button secondary" type="submit">Cargar ejemplo</button></form>
+    <a class="button primary" href="/casos/nuevo"><span aria-hidden="true">＋</span> Nuevo caso</a>
+  </div>
+</header>
+<section aria-label="Resumen de los casos" class="metrics">
+  <div class="metric"><span>Casos visibles</span><strong>{{ counts.total }}</strong></div>
+  <div class="metric"><span>Revisión pendiente</span><strong>{{ counts.pending }}</strong></div>
+  <div class="metric metric-warn"><span>Con hallazgos</span><strong>{{ counts.issues }}</strong></div>
+  <div class="metric metric-good"><span>Revisiones cerradas</span><strong>{{ counts.closed }}</strong></div>
+</section>
+<section class="panel case-list" aria-labelledby="cases-title">
+  <div class="section-head"><h2 id="cases-title">Bandeja de casos</h2>
+    <a class="button secondary compact" href="/casos.csv{% if export_query %}?{{ export_query }}{% endif %}"><span aria-hidden="true">↓</span> Exportar CSV</a>
+  </div>
+  <form class="filters" action="/" method="get">
+    <label class="supplier-filter">Proveedor<input name="supplier" type="search" placeholder="Buscar proveedor" value="{{ filters.supplier }}"></label>
+    <label>Desde<input name="from" type="date" value="{{ filters['from'] }}"></label>
+    <label>Hasta<input name="to" type="date" value="{{ filters.to }}"></label>
+    {{ select_filter("result", "Resultado", result_labels, filters.result) }}
+    {{ select_filter("review", "Revisión", review_labels, filters.review) }}
+    {{ select_filter("status", "Procesamiento", status_labels, filters.status) }}
+    <button class="button secondary" type="submit">Filtrar</button>
+  </form>
+  {% if filters.values()|select|list %}<div class="filter-clear"><a href="/">Limpiar filtros</a></div>{% endif %}
+  {% if rows %}
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Factura / caso</th><th scope="col">Orden</th><th scope="col">Proveedor</th><th scope="col">Fecha</th><th scope="col" class="numeric">Total factura</th><th scope="col" class="numeric">Diferencia</th><th scope="col">Resultado</th><th scope="col">Revisión</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr data-href="/casos/{{ row.id }}">
+          <th scope="row"><a href="/casos/{{ row.id }}">{{ row.invoice or ("Caso #" ~ row.id) }}</a>{% if row.invoice %}<small>Caso #{{ row.id }}{% if row.mode == 'demo' %} · Demo{% endif %}</small>{% endif %}</th>
+          <td>{{ row.order or '—' }}</td><td>{{ row.supplier or '—' }}</td><td>{{ local_date(row.date) }}</td>
+          <td class="numeric">{{ money(row.invoice_total, row.currency) }}</td><td class="numeric {% if row.delta %}warning-text{% endif %}">{{ ars(row.delta) }}</td>
+          <td>{{ badge(row.result, result_labels) }}{% if row.status != 'ready' %}<small>{{ status_labels[row.status] }}</small>{% endif %}</td>
+          <td>{{ badge(row.review, review_labels) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty">
+      <div class="empty-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+      {% if filters.values()|select|list %}
+      <h3>No hay casos con estos filtros</h3><a class="button secondary" href="/">Ver todos los casos</a>
+      {% else %}
+      <h3>Todavía no hay casos</h3><p>Cargá dos PDF o probá el ejemplo de una factura con diferencias.</p>
+      <form action="/ejemplos" method="post"><button class="button primary">Cargar ejemplo sin conexión</button></form>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

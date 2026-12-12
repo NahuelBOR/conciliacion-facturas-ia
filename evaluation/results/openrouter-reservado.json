@@ -1,0 +1,1390 @@
+{
+  "format": 1,
+  "title": "Extracción con OpenRouter",
+  "date": "2026-12-12T18:53:07.160532+00:00",
+  "version": "reglas 1.0 · mensaje 1.0 · esquema 1",
+  "model": "meta/muse-ember-1.1:free",
+  "mode": "live",
+  "split": "holdout",
+  "complete": false,
+  "halted": "Se alcanzó el tope diario local de 40 intentos. Se renueva a las 00:00 UTC.",
+  "tolerance_cents": 1,
+  "summary": {
+    "cases_completed": 18,
+    "cases_total": 24,
+    "cases_passed": 18,
+    "fields_correct": 666,
+    "fields_total": 666,
+    "fields_supported": 666,
+    "critical_cases": 10,
+    "false_compatible": 0,
+    "valid_cases": 8,
+    "valid_referred": 2,
+    "read_errors": 0,
+    "api_calls": 38,
+    "api_failures": 0,
+    "api_throttled": 0,
+    "api_latency_ms_median": 7195.5,
+    "api_latency_ms_total": 282620,
+    "requested_suggestions": 2,
+    "correct_rule_links": 2,
+    "correct_assisted_links": 4,
+    "suggestions_proposed": 2,
+    "suggestions_correct": 2,
+    "suggestions_expected": 2,
+    "estimated_inference_usd": 0
+  },
+  "cases": [
+    {
+      "id": "holdout-01",
+      "scenario": "exact",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 3,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 6734,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 4,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 8250,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-02",
+      "scenario": "exact",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 5,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 8547,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 6,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 7140,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-03",
+      "scenario": "exact",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 7,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 4687,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 8,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 7172,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-04",
+      "scenario": "exact",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 9,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 8546,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 10,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 5233,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-05",
+      "scenario": "abbrev",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "unlinked:invoice:0:description",
+          "code": "unlinked",
+          "label": "Renglón de factura sin vínculo",
+          "severity": "review",
+          "kind": "invoice",
+          "line": 0,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        },
+        {
+          "id": "unbilled:order:0:description",
+          "code": "unbilled",
+          "label": "Renglón de orden sin vínculo",
+          "severity": "review",
+          "kind": "order",
+          "line": 0,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 11,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 5765,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 12,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 6734,
+          "validation": "valid"
+        },
+        "suggestions": {
+          "call_id": 13,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 2390,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {
+        "0": 0
+      },
+      "suggestions": {
+        "0": 0
+      },
+      "links_with_suggestions": {
+        "1": 1,
+        "0": 0
+      },
+      "links_reference": {
+        "1": 1,
+        "0": 0
+      },
+      "correct_rule_links": 1,
+      "correct_assisted_links": 2,
+      "suggestions_correct": 1
+    },
+    {
+      "id": "holdout-06",
+      "scenario": "reordered",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 1,
+        "1": 0
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 14,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 5093,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 15,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 8422,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-07",
+      "scenario": "abbrev",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "unlinked:invoice:0:description",
+          "code": "unlinked",
+          "label": "Renglón de factura sin vínculo",
+          "severity": "review",
+          "kind": "invoice",
+          "line": 0,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        },
+        {
+          "id": "unbilled:order:0:description",
+          "code": "unbilled",
+          "label": "Renglón de orden sin vínculo",
+          "severity": "review",
+          "kind": "order",
+          "line": 0,
+          "key": "description",
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 16,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 12687,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 17,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 4797,
+          "validation": "valid"
+        },
+        "suggestions": {
+          "call_id": 18,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 2265,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {
+        "0": 0
+      },
+      "suggestions": {
+        "0": 0
+      },
+      "links_with_suggestions": {
+        "1": 1,
+        "0": 0
+      },
+      "links_reference": {
+        "1": 1,
+        "0": 0
+      },
+      "correct_rule_links": 1,
+      "correct_assisted_links": 2,
+      "suggestions_correct": 1
+    },
+    {
+      "id": "holdout-08",
+      "scenario": "reordered",
+      "critical": false,
+      "valid_business": true,
+      "expected_result": "compatible",
+      "result": "compatible",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [],
+      "links": {
+        "0": 1,
+        "1": 0
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 19,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 11297,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 20,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 6218,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-09",
+      "scenario": "quantity",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "header_amount:invoice:subtotal",
+          "code": "header_amount",
+          "label": "Subtotal diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 59.602,60",
+          "actual": "ARS 69.602,60",
+          "delta": "ARS 10.000,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:tax",
+          "code": "header_amount",
+          "label": "Impuestos diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "tax",
+          "expected": "ARS 12.516,55",
+          "actual": "ARS 14.616,55",
+          "delta": "ARS 2.100,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:total",
+          "code": "header_amount",
+          "label": "Total diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.119,15",
+          "actual": "ARS 84.219,15",
+          "delta": "ARS 12.100,00",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:quantity",
+          "code": "line_mismatch",
+          "label": "Cantidad cobrada de más",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "quantity",
+          "expected": "10",
+          "actual": "12",
+          "delta": "2",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:amount",
+          "code": "line_mismatch",
+          "label": "Importe del renglón diferente",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "amount",
+          "expected": "ARS 50.000,00",
+          "actual": "ARS 60.000,00",
+          "delta": "ARS 10.000,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 21,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 5327,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 22,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 7781,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-10",
+      "scenario": "price",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "header_amount:invoice:subtotal",
+          "code": "header_amount",
+          "label": "Subtotal diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 59.602,60",
+          "actual": "ARS 60.856,30",
+          "delta": "ARS 1.253,70",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:tax",
+          "code": "header_amount",
+          "label": "Impuestos diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "tax",
+          "expected": "ARS 12.516,55",
+          "actual": "ARS 12.779,82",
+          "delta": "ARS 263,27",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:total",
+          "code": "header_amount",
+          "label": "Total diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.119,15",
+          "actual": "ARS 73.636,12",
+          "delta": "ARS 1.516,97",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:unit_price",
+          "code": "line_mismatch",
+          "label": "Precio unitario diferente",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "unit_price",
+          "expected": "5.000,00",
+          "actual": "5.125,37",
+          "delta": "125,37",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:amount",
+          "code": "line_mismatch",
+          "label": "Importe del renglón diferente",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "amount",
+          "expected": "ARS 50.000,00",
+          "actual": "ARS 51.253,70",
+          "delta": "ARS 1.253,70",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 23,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 9344,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 24,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 5202,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-11",
+      "scenario": "unit",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "line_mismatch:invoice:0:unit",
+          "code": "line_mismatch",
+          "label": "Unidad incompatible",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "unit",
+          "expected": "UN",
+          "actual": "CAJA",
+          "delta": null,
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 25,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 4592,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 26,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 8514,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-12",
+      "scenario": "quantity",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "header_amount:invoice:subtotal",
+          "code": "header_amount",
+          "label": "Subtotal diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 59.602,60",
+          "actual": "ARS 69.602,60",
+          "delta": "ARS 10.000,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:tax",
+          "code": "header_amount",
+          "label": "Impuestos diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "tax",
+          "expected": "ARS 12.516,55",
+          "actual": "ARS 14.616,55",
+          "delta": "ARS 2.100,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:total",
+          "code": "header_amount",
+          "label": "Total diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.119,15",
+          "actual": "ARS 84.219,15",
+          "delta": "ARS 12.100,00",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:quantity",
+          "code": "line_mismatch",
+          "label": "Cantidad cobrada de más",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "quantity",
+          "expected": "10",
+          "actual": "12",
+          "delta": "2",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:amount",
+          "code": "line_mismatch",
+          "label": "Importe del renglón diferente",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "amount",
+          "expected": "ARS 50.000,00",
+          "actual": "ARS 60.000,00",
+          "delta": "ARS 10.000,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 27,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 8264,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 28,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 8108,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-13",
+      "scenario": "bad_total",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "document_total:invoice:total",
+          "code": "document_total",
+          "label": "El total no coincide con subtotal más impuestos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.119,15",
+          "actual": "ARS 72.419,15",
+          "delta": "ARS 300,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:total",
+          "code": "header_amount",
+          "label": "Total diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.119,15",
+          "actual": "ARS 72.419,15",
+          "delta": "ARS 300,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 29,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 10358,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 30,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 10327,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-14",
+      "scenario": "bad_subtotal",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "line_sum:invoice:subtotal",
+          "code": "line_sum",
+          "label": "El subtotal no coincide con la suma de renglones",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 59.602,60",
+          "actual": "ARS 60.602,60",
+          "delta": "ARS 1.000,00",
+          "prior": null
+        },
+        {
+          "id": "document_total:invoice:total",
+          "code": "document_total",
+          "label": "El total no coincide con subtotal más impuestos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 73.119,15",
+          "actual": "ARS 72.119,15",
+          "delta": "ARS -1.000,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:subtotal",
+          "code": "header_amount",
+          "label": "Subtotal diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 59.602,60",
+          "actual": "ARS 60.602,60",
+          "delta": "ARS 1.000,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 31,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 8717,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 32,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 15391,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-15",
+      "scenario": "bad_tax",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "document_total:invoice:total",
+          "code": "document_total",
+          "label": "El total no coincide con subtotal más impuestos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "total",
+          "expected": "ARS 72.619,15",
+          "actual": "ARS 72.119,15",
+          "delta": "ARS -500,00",
+          "prior": null
+        },
+        {
+          "id": "header_amount:invoice:tax",
+          "code": "header_amount",
+          "label": "Impuestos diferente entre documentos",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "tax",
+          "expected": "ARS 12.516,55",
+          "actual": "ARS 13.016,55",
+          "delta": "ARS 500,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 33,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 10608,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 34,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 7577,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-16",
+      "scenario": "bad_line",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "line_amount:invoice:0:amount",
+          "code": "line_amount",
+          "label": "El importe no coincide con cantidad × precio",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "amount",
+          "expected": "ARS 50.000,00",
+          "actual": "ARS 50.800,00",
+          "delta": "ARS 800,00",
+          "prior": null
+        },
+        {
+          "id": "line_sum:invoice:subtotal",
+          "code": "line_sum",
+          "label": "El subtotal no coincide con la suma de renglones",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": null,
+          "key": "subtotal",
+          "expected": "ARS 60.402,60",
+          "actual": "ARS 59.602,60",
+          "delta": "ARS -800,00",
+          "prior": null
+        },
+        {
+          "id": "line_mismatch:invoice:0:amount",
+          "code": "line_mismatch",
+          "label": "Importe del renglón diferente",
+          "severity": "difference",
+          "kind": "invoice",
+          "line": 0,
+          "key": "amount",
+          "expected": "ARS 50.000,00",
+          "actual": "ARS 50.800,00",
+          "delta": "ARS 800,00",
+          "prior": null
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 35,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 7219,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 36,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 6860,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-17",
+      "scenario": "duplicate_hash",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "duplicate_hash:invoice:1",
+          "code": "duplicate_hash",
+          "label": "Posible duplicado · PDF idéntico",
+          "severity": "review",
+          "kind": "invoice",
+          "line": null,
+          "key": null,
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": 1
+        },
+        {
+          "id": "duplicate_identity:invoice:1",
+          "code": "duplicate_identity",
+          "label": "Posible duplicado · Mismo proveedor y número de factura",
+          "severity": "review",
+          "kind": "invoice",
+          "line": null,
+          "key": null,
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": 1
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 37,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 9000,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 38,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 6422,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    },
+    {
+      "id": "holdout-18",
+      "scenario": "duplicate_id",
+      "critical": true,
+      "valid_business": false,
+      "expected_result": "differences",
+      "result": "differences",
+      "checks": {
+        "result": true,
+        "findings": true,
+        "links": true,
+        "pdf": true,
+        "delta": true
+      },
+      "passed": true,
+      "pdf_errors": {},
+      "findings": [
+        {
+          "id": "duplicate_identity:invoice:1",
+          "code": "duplicate_identity",
+          "label": "Posible duplicado · Mismo proveedor y número de factura",
+          "severity": "review",
+          "kind": "invoice",
+          "line": null,
+          "key": null,
+          "expected": null,
+          "actual": null,
+          "delta": null,
+          "prior": 1
+        }
+      ],
+      "links": {
+        "0": 0,
+        "1": 1
+      },
+      "fields_correct": 37,
+      "fields_total": 37,
+      "fields_supported": 37,
+      "field_errors": [],
+      "metadata": {
+        "order": {
+          "call_id": 39,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 5485,
+          "validation": "valid"
+        },
+        "invoice": {
+          "call_id": 40,
+          "requested": "meta/muse-ember-1.1:free",
+          "returned": "meta/muse-ember-1.1:free",
+          "prompt": "1.0",
+          "schema": "1",
+          "latency_ms": 5469,
+          "validation": "valid"
+        }
+      },
+      "expected_suggestions": {},
+      "suggestions": null
+    }
+  ]
+}
