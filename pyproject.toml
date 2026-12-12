@@ -1,0 +1,24 @@
+[project]
+name = "conciliacion-facturas-ia"
+version = "0.1.0"
+description = "Conciliación de órdenes de compra y facturas en PDF con revisión humana"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "httpx>=0.28",
+    "jinja2>=3.1.6",
+    "pydantic>=2.10",
+    "pypdf[crypto]>=6",
+    "python-dotenv>=1",
+    "python-multipart>=0.0.22",
+    "uvicorn>=0.34",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "reportlab>=4", "ruff>=0.11"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
