@@ -10,7 +10,7 @@ from app.main import create_app
 from app.openrouter import DEFAULT_MODEL
 from app.pdf import read_pdf
 from app.rules import reconcile
-from app.services import CORPUS, fixture
+from app.services import CORPUS, CORPUS_FILES, fixture
 from app.settings import Settings
 
 
@@ -131,6 +131,59 @@ def test_quota_retry_preserves_order_and_live_cache(tmp_path):
         wait_for(client, 2, "ready")
         assert "Posible duplicado" in client.get("/casos/2").text
         assert len(attempts) == 3
+
+
+def test_restart_recovers_partial_case(tmp_path):
+    entry = fixture("adjust-02")
+    directory = CORPUS / entry["id"]
+    uploads = {kind: (name, (directory / name).read_bytes()) for kind, name in CORPUS_FILES.items()}
+    order = prepare(Extraction.model_validate(entry["documents"]["order"]), read_pdf(uploads["order"][1]))
+    attempted_kinds = []
+
+    def mock(request):
+        if request.url.path.endswith("/models"):
+            return httpx.Response(
+                200,
+                json={"data": [{"id": DEFAULT_MODEL, "pricing": {"prompt": "0", "completion": "0"}}]},
+            )
+        instructions = json.loads(request.content)["messages"][0]["content"]
+        kind = "order" if 'kind="order"' in instructions else "invoice"
+        attempted_kinds.append(kind)
+        return httpx.Response(
+            200,
+            json={
+                "model": DEFAULT_MODEL,
+                "choices": [
+                    {"message": {"content": json.dumps(entry["documents"][kind])}},
+                ],
+            },
+        )
+
+    settings = Settings(tmp_path, api_key="test-token")
+    original_store = create_app(settings).state.store
+    case_id = original_store.create(uploads, "live", "Revisor")
+    with original_store.tx(True) as db:
+        order_id = original_store.documents(db, case_id)["order"]["id"]
+        original_store.save_extraction(db, order_id, order, "OpenRouter", {}, None)
+        db.execute("UPDATE cases SET status='running',stage='Extrayendo factura' WHERE id=?", (case_id,))
+
+    restarted_app = create_app(settings, httpx.MockTransport(mock))
+    with TestClient(restarted_app) as client:
+        version = wait_for(client, case_id, "error")
+        assert "Procesamiento interrumpido" in client.get(f"/casos/{case_id}").text
+        assert (
+            client.post(
+                f"/casos/{case_id}/acciones",
+                data={"action": "retry", "version": version},
+                follow_redirects=False,
+            ).status_code
+            == 303
+        )
+        wait_for(client, case_id, "ready")
+        assert attempted_kinds == ["invoice"]
+        assert "Compatible" in client.get(f"/casos/{case_id}").text
+        with restarted_app.state.store.tx() as db:
+            assert restarted_app.state.store.case_data(db, case_id)[1]["order"] == order
 
 
 def test_manual_correction_records_value_and_reopens_review(tmp_path):
