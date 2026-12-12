@@ -201,6 +201,8 @@ class Router:
             try:
                 envelope = response.json()
                 returned = envelope.get("model")
+                if not isinstance(returned, str) or not returned:
+                    raise ValueError("Identificador de modelo ausente")
                 choices = envelope["choices"]
                 if choices[0].get("finish_reason") == "length":
                     raise ValueError("Respuesta truncada")

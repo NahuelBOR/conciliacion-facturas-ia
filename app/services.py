@@ -117,11 +117,17 @@ def manual_edit(store, case_id, version, kind, form, reason, actor):
             if previous or any(item is not None for item in row.values()):
                 row_ids.append(index)
                 rows.append(row)
-        if prior and not changes and row_ids == list(range(len(old_rows))):
+        structure_changed = row_ids != list(range(len(old_rows)))
+        if prior and not changes and not structure_changed:
             return
         if not reason:
             raise Conflict("Ingresá el motivo de la corrección.")
-        store.reopen(db, case_id, case, actor, reset_links=True)
+        identity_changed = any(
+            current.get(key) != before.get(key)
+            for current, before in zip(rows, old_rows)
+            for key in ("number", "code", "description", "unit")
+        )
+        store.reopen(db, case_id, case, actor, reset_links=structure_changed or identity_changed)
         updated = Document(kind=kind, header=header, lines=rows)
         store.save_extraction(db, docs[kind]["id"], updated, "Carga manual", {"reason": reason}, None)
         status = "ready" if len({*extracts, kind}) == 2 else case["status"]

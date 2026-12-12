@@ -204,8 +204,9 @@ class Store:
             None if not invoice else (get(invoice.header, "supplier_id"), get(invoice.header, "number"))
         )
         for row in db.execute(
-            """SELECT * FROM documents WHERE kind='invoice' AND active=1 AND case_id<? ORDER BY case_id DESC""",
-            (case_id,),
+            """SELECT * FROM documents
+               WHERE kind='invoice' AND active=1 AND case_id<>? AND id<? ORDER BY id DESC""",
+            (case_id, docs["invoice"]["id"]),
         ):
             if row["hash"] == docs["invoice"]["hash"]:
                 matches.append({"id": row["case_id"], "reason": "hash"})
